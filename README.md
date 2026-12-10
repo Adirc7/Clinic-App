@@ -15,7 +15,7 @@ Book doctors, run the day's appointments, write prescriptions, keep medical reco
 ![JWT](https://img.shields.io/badge/Auth-JWT-orange?logo=jsonwebtokens)
 ![Vercel](https://img.shields.io/badge/API%20on-Vercel-black?logo=vercel)
 
-### [🌐 Open the web app](https://clinic-app-frontend.vercel.app) · [📱 Download the Android APK](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk) · [⚙️ API health](https://clinic-app-rosy.vercel.app/api/health)
+### [🌐 Open the web app](https://clinic-app-frontend-gules.vercel.app) · [📱 Download the Android APK](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk) · [⚙️ API health](https://clinic-app-rosy.vercel.app/api/health)
 
 
 <img src="docs/screenshots/patient-home.jpg" width="200" alt="Patient home" />
@@ -50,7 +50,7 @@ Book doctors, run the day's appointments, write prescriptions, keep medical reco
 
 | | Link | Notes |
 |---|---|---|
-| 🌐 **Web app** | **[clinic-app-frontend.vercel.app](https://clinic-app-frontend.vercel.app)** | Works in any browser, desktop or phone. Auto-deploys from `main` (Vercel project, root `frontend`) |
+| 🌐 **Web app** | **[clinic-app-frontend-gules.vercel.app](https://clinic-app-frontend-gules.vercel.app)** | Works in any browser, desktop or phone. Auto-deploys from `main` (Vercel project, root `frontend`) |
 | 📱 **Android app** | **[Download MediCare-Clinic.apk](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk)** | Always the newest release. All versions: [Releases](https://github.com/Adirc7/Clinic-App/releases) |
 | ⚙️ **Backend API** | [clinic-app-rosy.vercel.app/api](https://clinic-app-rosy.vercel.app/api/health) | Express + MongoDB Atlas on Vercel (root `backend`). `/api/health` shows the database status |
 
