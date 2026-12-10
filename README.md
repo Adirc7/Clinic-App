@@ -7,8 +7,8 @@
 **A full-stack clinic management app for patients, doctors and admins.**
 Book doctors, run the day's appointments, write prescriptions, keep medical records and handle billing. One React Native app runs on Android, iOS and the web, backed by a Node.js + MongoDB API.
 
-![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?logo=expo&logoColor=white)
-![React Native](https://img.shields.io/badge/React%20Native-0.81-61DAFB?logo=react&logoColor=black)
+![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black)
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
@@ -63,7 +63,7 @@ All messages (success, errors, confirmations) appear as **in-app pop-up cards** 
 
 | Layer | Technology | Why it's used |
 |---|---|---|
-| **Mobile / web app** | Expo SDK 54, React Native 0.81, React 19 | One codebase for Android, iOS and the web |
+| **Mobile / web app** | Expo SDK 58, React Native 0.88, React 19.3 | One codebase for Android, iOS and the web |
 | Navigation | React Navigation 7 (native stack + bottom tabs) | A separate navigator per role, with nested stacks for each tab |
 | HTTP client | Axios with interceptors | Adds the JWT, refreshes it on 401, gives friendly error messages |
 | Local storage | AsyncStorage | Access/refresh tokens and the cached user for instant start-up |
@@ -620,7 +620,7 @@ clinic-app/
 
 ## 11. Run it locally
 
-**Requirements:** Node.js 20+, a MongoDB Atlas cluster (free M0), and Expo Go on your phone (SDK 54).
+**Requirements:** Node.js 20+, a MongoDB Atlas cluster (free M0), and Expo Go on your phone (SDK 58).
 
 ### Backend
 

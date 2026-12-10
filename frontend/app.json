@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "medicareclinic",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.adirc7.medicareclinic"
@@ -18,7 +17,6 @@
         "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/adaptive-icon.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "versionCode": 1
     },
