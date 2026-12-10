@@ -19,7 +19,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "web": {
       "output": "single",
@@ -44,11 +45,6 @@
         }
       ]
     ],
-    "experiments": {},
-    "extra": {
-      "eas": {
-        "projectId": "034a5460-ae38-4807-9c1c-cffdad42f823"
-      }
-    }
+    "experiments": {}
   }
 }
