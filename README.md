@@ -15,6 +15,9 @@ Book doctors, run the day's appointments, write prescriptions, keep medical reco
 ![JWT](https://img.shields.io/badge/Auth-JWT-orange?logo=jsonwebtokens)
 ![Vercel](https://img.shields.io/badge/API%20on-Vercel-black?logo=vercel)
 
+### [🌐 Open the web app](https://clinic-app-frontend.vercel.app) · [📱 Download the Android APK](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk) · [⚙️ API health](https://clinic-app-rosy.vercel.app/api/health)
+
+
 <img src="docs/screenshots/patient-home.jpg" width="200" alt="Patient home" />
 <img src="docs/screenshots/doctor-detail.jpg" width="200" alt="Doctor profile" />
 <img src="docs/screenshots/doctor-dashboard.jpg" width="200" alt="Doctor dashboard" />
@@ -26,6 +29,7 @@ Book doctors, run the day's appointments, write prescriptions, keep medical reco
 
 ## Contents
 
+0. [Live app and downloads](#0-live-app-and-downloads)
 1. [Features by role](#1-features-by-role)
 2. [Tech stack](#2-tech-stack)
 3. [System architecture](#3-system-architecture)
@@ -39,6 +43,27 @@ Book doctors, run the day's appointments, write prescriptions, keep medical reco
 11. [Run it locally](#11-run-it-locally)
 12. [Deploy the backend](#12-deploy-the-backend)
 13. [Security and business rules](#13-security-and-business-rules)
+
+---
+
+## 0. Live app and downloads
+
+| | Link | Notes |
+|---|---|---|
+| 🌐 **Web app** | **[clinic-app-frontend.vercel.app](https://clinic-app-frontend.vercel.app)** | Works in any browser, desktop or phone. Auto-deploys from `main` (Vercel project, root `frontend`) |
+| 📱 **Android app** | **[Download MediCare-Clinic.apk](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk)** | Always the newest release. All versions: [Releases](https://github.com/Adirc7/Clinic-App/releases) |
+| ⚙️ **Backend API** | [clinic-app-rosy.vercel.app/api](https://clinic-app-rosy.vercel.app/api/health) | Express + MongoDB Atlas on Vercel (root `backend`). `/api/health` shows the database status |
+
+All three share **one database**, so a booking made on the website appears in the phone app and the other way round.
+
+### Install the Android app
+
+1. Open the **[APK download link](https://github.com/Adirc7/Clinic-App/releases/latest/download/MediCare-Clinic.apk)** on your Android phone (Android 7.0+).
+2. Open the downloaded `MediCare-Clinic.apk` and allow installs from your browser / Files app when asked.
+3. If Play Protect warns about an unknown app, tap **More details → Install anyway** (normal for apps outside the Play Store).
+4. Open **MediCare Clinic**. It needs no computer or Expo Go; it talks to the live API.
+
+> **App not loading data?** The free MongoDB Atlas cluster pauses after a long idle period. Check [`/api/health`](https://clinic-app-rosy.vercel.app/api/health); if it says `"database":"disconnected"`, resume **Cluster0** at cloud.mongodb.com.
 
 ---
 
@@ -679,12 +704,25 @@ Notes: don't set `TZ` (Vercel reserves it; the API already uses clinic time). Up
 2. Fill in `MONGO_URI`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (JWT secrets are generated for you), plus the Cloudinary keys for persistent uploads.
 3. A free service sleeps after about 15 minutes idle, and the first request then takes 30–50 s. The app waits up to 60 s.
 
-### Build an installable APK (optional)
+### Build and publish a new Android APK
+
+The `frontend/eas.json` **preview** profile builds an installable APK that points at the live API.
 
 ```bash
-npm i -g eas-cli && eas login
-cd frontend && eas build -p android --profile preview   # needs an eas.json "preview" profile with buildType "apk"
+npm i -g eas-cli && eas login          # once
+cd frontend
+eas build -p android --profile preview # builds on Expo's servers (10–60 min incl. queue)
 ```
+
+1. When the build finishes, open it on **expo.dev → Projects → MediCare-Clinic → Builds** and choose **⋮ → Download build** (Expo keeps build files for a limited time only).
+2. Bump `expo.version` / `android.versionCode` in `frontend/app.json` for each new release, so phones accept it as an update.
+3. On GitHub: **Releases → Draft a new release** → tag `v1.0.1` (next number) → attach the file renamed to exactly **`MediCare-Clinic.apk`** → **Publish release**.
+
+Because the README links to `releases/latest/download/MediCare-Clinic.apk`, the download link always serves the newest release, so the README never needs editing for a new version.
+
+### Deploy the web app (Vercel)
+
+A second Vercel project from the same repo, with **Root Directory `frontend`** and preset **Other**. `frontend/vercel.json` holds the build (`expo export --platform web` with `EXPO_PUBLIC_API_URL` set to the live API), the output folder `dist` and a single-page-app rewrite. Every push to `main` redeploys it.
 
 ---
 
